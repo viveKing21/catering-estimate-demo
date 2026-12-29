@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en-IN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#173e32">
+<title>Saffron Table · Catering estimate demo</title>
+<style>
+:root{--forest:#153f35;--paper:#f9f6ee;--leaf:#315f4c;--ink:#183c32;--dull:#59685d;--line:#dedfd1;--gold:#ffba59;--white:#fffef9;--serif:Georgia,"Times New Roman",serif}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.45 "Segoe UI",Arial,sans-serif}main,header,footer{width:min(1080px,91%);margin:auto}header,footer,.row,.quantity,.choice,.pills,.step,.options{display:flex;align-items:center;justify-content:space-between;gap:12px}header{padding:23px 0;border-bottom:1px solid var(--line)}.brand{display:flex;align-items:center;gap:10px;font:600 25px var(--serif);letter-spacing:-1px}.brand svg{width:37px;height:37px}.tag,.eyebrow,.num{font:700 11px/1.25 Arial,sans-serif;text-transform:uppercase;letter-spacing:1.7px}.tag{border:1px solid #cdd2c1;border-radius:40px;padding:8px 14px;color:var(--leaf)}.intro{padding:38px 0 30px}h1,h2,p{margin:0}h1{font:normal clamp(42px,5vw,68px)/1.05 var(--serif);letter-spacing:-2.7px}em{color:#a74723}p{color:var(--dull)}.intro p{margin-top:13px;font-size:17px}.layout{display:grid;grid-template-columns:minmax(0,1.32fr) minmax(335px,1fr);gap:26px;align-items:start}.form,aside{border-radius:22px;padding:30px 32px}.form{border:1px solid var(--line);background:var(--white)}h2{font:normal 26px/1.2 var(--serif);letter-spacing:-.6px}.num{display:block;color:#995131;margin-bottom:8px}.step{justify-content:flex-start;gap:4px;border:1px solid #c8d0c4;border-radius:14px;padding:5px}.step button{font-size:22px;padding:0;width:44px;border-radius:9px;background:#edf1e7}button,input,select,textarea{font:inherit;color:inherit}button,select,label{cursor:pointer}button{font-weight:600;min-height:44px;border:0;background:none}button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,.choice:has(:focus-visible){outline:3px solid #dc8024;outline-offset:3px}button:active{transform:translateY(1px)}.step input{appearance:textfield;border:none;text-align:center;background:transparent;width:67px;font:600 21px Arial}.step input::-webkit-inner-spin-button{appearance:none}.pills{justify-content:flex-start;gap:8px;flex-wrap:wrap;margin:18px 0 0}.pills button{border-radius:30px;min-width:61px;padding:0 17px;border:1px solid var(--line);font-size:14px}.pills button[aria-pressed=true]{background:var(--forest);color:white;border-color:var(--forest)}.step button:hover,.pills button:hover{box-shadow:inset 0 0 0 1px var(--leaf)}hr{border:none;border-top:1px solid var(--line);margin:24px 0}.choice{position:relative;display:grid;grid-template-columns:20px 1fr auto;border:1px solid var(--line);border-radius:13px;padding:15px 16px;margin-top:10px}.choice:has(:checked){border-color:var(--leaf);background:#f1f5eb;box-shadow:0 0 0 .5px var(--leaf)}.choice input{width:18px;height:18px;accent-color:var(--forest);margin:0}.choice b{font-size:16px;display:block}.choice small,.option-text{display:block;font-size:13px;color:var(--dull);margin-top:3px}.price{font-weight:650;font-variant-numeric:tabular-nums;white-space:nowrap}.options{margin-top:16px}.options>*{flex:1}.options label{font-size:14px;font-weight:600}select,input[type=date]{display:block;width:100%;min-width:0;height:46px;padding:0 10px;border:1px solid #ccd3c8;background:var(--white);border-radius:9px;margin-top:6px;font-size:15px}aside{background:var(--forest);color:#fffbed;overflow:hidden;position:relative}.art{width:138px;position:absolute;right:-17px;top:-18px;transform:rotate(-14deg)}.eyebrow{color:#f7c788;margin:5px 0 15px}#sum{display:block;font:normal clamp(35px,3.9vw,51px)/1.15 var(--serif);letter-spacing:-1.8px;position:relative;margin-top:52px;font-variant-numeric:lining-nums}aside p{font-size:14px;color:#c6d8cc;margin-top:8px}aside hr{border-color:#416357;margin:22px 0}aside .row{margin:13px 0;font-size:15px;align-items:baseline}aside .row span{color:#c6d8cc}aside .row b{text-align:right;font-weight:500}#copy{background:var(--gold);color:#182d24;border-radius:12px;width:100%;padding:14px 20px;margin:21px 0 9px;font-size:17px}#copy:hover{background:#ffc978}details{font-size:14px;color:#e2ecdf}summary{text-align:center;padding:10px 0;cursor:pointer}textarea{width:100%;background:#0e3027;resize:vertical;border-radius:8px;border:1px solid #5c7e6d;padding:13px;line-height:1.5}#notice{min-height:20px;margin:0;text-align:center;font-size:13px;color:#deedda}#error{color:#a3321c;font-size:14px;margin-top:8px}#error:empty{display:none}footer{padding:23px 0 32px;color:#606f63;font-size:13px}footer span{color:var(--forest)}#copy:disabled{opacity:.55;cursor:default}
+@media(max-width:870px){.layout{grid-template-columns:1fr}.form,aside{padding:24px}.intro{padding:30px 0 24px}main,header,footer{max-width:610px}#sum{margin-top:40px;font-size:46px}footer{display:block}footer span{display:block;margin-bottom:6px}}
+@media(max-width:510px){header{padding:16px 0}.brand{font-size:21px}.brand svg{width:30px;height:30px}.tag{font-size:9px;padding:7px 9px;letter-spacing:1px}h1{font-size:44px;letter-spacing:-2px}.intro p{font-size:15px}.form,aside{padding:20px 16px}.step{gap:0;padding:3px}.step input{width:50px;font-size:18px}.step button{width:40px}.pills button{min-width:0;flex:1;padding:0 3px}.choice{padding:13px 9px;gap:8px;grid-template-columns:18px 1fr auto}.choice b{font-size:15px}.price{font-size:14px}.choice small{font-size:12px}.options{display:grid;grid-template-columns:1fr}.layout{gap:16px}#sum{font-size:clamp(29px,9vw,42px)}h2{font-size:22px}.art{width:120px}}
+aside{container-type:inline-size}
+.art{width:104px;right:-8px;top:-22px}
+#sum{font-size:clamp(26px,10cqw,46px);letter-spacing:-.035em}
+#sum.long{font-size:clamp(22px,8.8cqw,38px)}
+@media(max-width:870px){.art{width:87px;top:-16px}}
+</style>
+</head>
+<body>
+<header><div class="brand"><svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="20" fill="#153f35"/><g fill="none" stroke="#ffba59" stroke-width="2" stroke-linecap="round"><path d="M9 27h22M10 23h20a10 10 0 0 0-20 0ZM20 10V8M13 12l-2-2M27 12l2-2"/></g></svg>Saffron Table</div><span class="tag">Sample menu</span></header>
+<main><div class="intro"><h1>What will your <em>feast</em> cost?</h1><p>Choose a menu and guest count for an instant estimate. All prices are in rupees.</p></div>
+<div class="layout">
+<section class="form" aria-label="Event details">
+<div class="quantity"><div><span class="num">01 / Guests</span><h2><label for="guests">How many?</label></h2></div><div class="step"><button id="less" aria-label="Remove one guest">−</button><input id="guests" type="number" value="100" min="1" max="5000" inputmode="numeric" aria-describedby="error"><button id="more" aria-label="Add one guest">+</button></div></div>
+<div class="pills" aria-label="Guest count presets"></div><p id="error" role="alert"></p>
+<hr><span class="num">02 / Menu</span><h2 id="menuTitle">Pick your spread</h2><div id="menus" role="radiogroup" aria-labelledby="menuTitle"></div>
+<hr><span class="num">03 / Event details</span><div class="options"><label>Occasion<select id="occasion"><option>Family gathering</option><option>Wedding</option><option>Birthday</option><option>Office event</option><option>Other</option></select></label><label>Event date (optional)<input type="date" id="date"></label></div>
+</section>
+<aside aria-label="Estimate">
+<svg class="art" aria-hidden="true" viewBox="0 0 144 144" fill="none" stroke="#ffbd70" stroke-width="1.3">
+<circle cx="72" cy="72" r="66"/><circle cx="72" cy="72" r="60"/><circle cx="72" cy="72" r="54" stroke-dasharray="1 5" stroke-width="4"/>
+<g id="bowl"><circle cx="72" cy="40" r="14"/><circle cx="72" cy="40" r="10"/><path d="M67 40q5-8 10 0q-5 8-10 0Z"/></g>
+<use href="#bowl" transform="rotate(60 72 72)"/><use href="#bowl" transform="rotate(120 72 72)"/><use href="#bowl" transform="rotate(180 72 72)"/><use href="#bowl" transform="rotate(240 72 72)"/><use href="#bowl" transform="rotate(300 72 72)"/>
+<circle cx="72" cy="72" r="12" fill="#ffbd70"/><path d="M65 72h14M72 65v14" stroke="#153f35" stroke-width="2"/></svg>
+<div class="eyebrow">Estimated total</div><output id="sum" aria-live="polite"></output><p id="calc"></p><hr>
+<div class="row"><span>Menu</span><b id="selected"></b></div><div class="row"><span>Per guest</span><b id="rate"></b></div><div class="row"><span>Minimum</span><b id="min"></b></div><div class="row"><span>Event</span><b id="event"></b></div><div class="row"><span>Date</span><b id="day"></b></div><hr>
+<p>Food only. Delivery, service and taxes may cost extra. Confirm prices and availability with the caterer before booking.</p>
+<button id="copy">Copy enquiry&nbsp; ↗</button><div id="notice" role="status">Paste into WhatsApp or email. Nothing is sent here.</div>
+<details id="preview"><summary>Preview enquiry</summary><textarea id="message" rows="6" aria-label="Enquiry text" readonly></textarea></details>
+</aside></div></main>
+<footer><span>Demonstration only · Fictional prices</span>No booking, payment or contact details required.</footer>
+<script>
+const offers=[
+ {title:'Morning tiffin',details:'Idli, vada, pongal and coffee',lo:195,hi:195,min:25},
+ {title:'Classic lunch',details:'Rice, dal, two curries and dessert',lo:325,hi:325,min:50},
+ {title:'Celebration feast',details:'Starters, live counter and buffet',lo:480,hi:650,min:100}
+]
+const $=id=>document.getElementById(id)
+const money=n=>'₹'+n.toLocaleString('en-IN')
+const range=(a,b)=>a===b?money(a):money(a)+' – '+money(b)
+const today=new Date()
+$('date').min=[today.getFullYear(),String(today.getMonth()+1).padStart(2,'0'),String(today.getDate()).padStart(2,'0')].join('-')
+$('menus').innerHTML=offers.map((o,i)=>'<label class="choice"><input type="radio" name="meal" value="'+i+'" '+(i===1?'checked':'')+'><span><b>'+o.title+'</b><small>'+o.details+'</small></span><span class="price">'+range(o.lo,o.hi)+'</span></label>').join('')
+const presets=document.querySelector('.pills')
+presets.innerHTML=[25,50,100,150,250].map(n=>'<button>'+n+'</button>').join('')
+function update(){
+ const opt=offers[document.querySelector('[name=meal]:checked').value],n=$('guests').valueAsNumber
+ const ok=Number.isInteger(n)&&n>0&&n<=5000
+ const date=$('date').value, day=date?new Date(date+'T12:00:00').toLocaleDateString('en-IN',{day:'numeric',month:'short',year:'numeric'}):'To be decided'
+ const dateOk=$('date').validity.valid
+ const rate=range(opt.lo,opt.hi),total=range(n*opt.lo,n*opt.hi),event=$('occasion').value
+ const err=!ok?'Enter a whole number from 1 to 5,000.':!dateOk?'Choose today or a future date.':n<opt.min?opt.title+' needs at least '+opt.min+' guests. Try another menu or increase the count.':''
+ $('error').textContent=err
+ $('guests').setAttribute('aria-invalid',String(!ok||n<opt.min))
+ $('selected').textContent=opt.title
+ $('min').textContent=opt.min+' guests'
+ $('event').textContent=event
+ $('day').textContent=day
+ $('rate').textContent=rate
+ $('sum').textContent=err?'Check details':total
+ $('sum').classList.toggle('long',!err && total.length>16)
+ $('calc').textContent=err?'See the message under guest count.':n.toLocaleString('en-IN')+' guests × '+rate
+ $('message').value=err?'':'Hello! Could you confirm the price and availability for '+opt.title+' for '+n+' guests?\nEvent: '+event+'\nDate: '+day+'\nFood estimate: '+total+'\nPlease include delivery, service and taxes in the final quote.'
+ $('copy').disabled=!!err
+ $('notice').textContent=err?'Check the event details to continue.':'Paste into WhatsApp or email. Nothing is sent here.'
+ for(const b of presets.children)b.setAttribute('aria-pressed',String(+b.textContent===n))
+}
+function setGuests(n){$('guests').value=Math.min(5000,Math.max(1,n));update()}
+for(const b of presets.children)b.onclick=()=>setGuests(+b.textContent)
+$('more').onclick=()=>setGuests((Number($('guests').value)||0)+1)
+$('less').onclick=()=>setGuests((Number($('guests').value)||1)-1)
+document.querySelector('.form').addEventListener('input',update)
+$('copy').onclick=async()=>{
+ try{await navigator.clipboard.writeText($('message').value);$('notice').textContent='Enquiry copied. Paste it into your message.'}
+ catch{$('preview').open=true;$('message').select();$('notice').textContent='Select Copy on your device to copy the text below.'}
+}
+update()
+</script></body></html>
